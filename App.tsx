@@ -14,6 +14,8 @@ import DocumentosScreen from './src/screens/DocumentosScreen';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
+  // Removido o useEffect de notificações para parar de dar erro no Expo Go
+
   return (
     <NavigationContainer>
       <Stack.Navigator 
@@ -24,36 +26,12 @@ export default function App() {
           headerTitleStyle: { fontWeight: 'bold' },
         }}
       >
-        <Stack.Screen 
-          name="Login" 
-          component={LoginScreen} 
-          options={{ headerShown: false }} 
-        />
-        <Stack.Screen 
-          name="Cadastro" 
-          component={CadastroScreen} 
-          options={{ title: 'Cadastro' }} 
-        />
-        <Stack.Screen
-          name="Home"
-          component={HomeScreen}
-          options={{ title : 'Principal'}}
-        />
-        <Stack.Screen
-          name="Documentos"  
-          component={DocumentosScreen}
-          options={{ title : 'Documentos'}}
-        />
-        <Stack.Screen
-          name="PerfilMedico"
-          component={PerfilMedicoScreen}
-          options={{ title : 'Informações'}}
-        />
-        <Stack.Screen 
-          name="EditarPerfil" 
-          component={EditarPerfilScreen} 
-          options={{ title: 'Editar Perfil' }} 
-        />
+        <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Cadastro" component={CadastroScreen} options={{ title: 'Cadastro' }} />
+        <Stack.Screen name="Home" component={HomeScreen} options={{ title : 'Principal'}} />
+        <Stack.Screen name="Documentos" component={DocumentosScreen} options={{ title : 'Documentos'}} />
+        <Stack.Screen name="PerfilMedico" component={PerfilMedicoScreen} options={{ title : 'Informações'}} />
+        <Stack.Screen name="EditarPerfil" component={EditarPerfilScreen} options={{ title: 'Editar Perfil' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
