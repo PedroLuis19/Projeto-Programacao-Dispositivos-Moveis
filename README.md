@@ -1,4 +1,4 @@
-# MedConsu
+# MedCon
 
 Plataforma mobile full-stack para agendamento de consultas médicas, registro de prontuário e emissão digital de documentos clínicos (atestados, receitas e recomendações), com fluxos dedicados para **Pacientes** e **Médicos**.
 
