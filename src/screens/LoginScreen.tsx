@@ -1,38 +1,32 @@
-import React from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../types/navigation';
+export type Medico = {
+  id: string;
+  nome: string;
+  especialidade: string;
+  crm: string;
+  instituicao: string;
+  sobre?: string;
+  email?: string;
+  telefone?: string;
+};
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
+export type TipoDocumento = 'Receita' | 'Laudo' | 'Recomendacao';
 
-export default function LoginScreen({ navigation }: Props) {
-  return (
-    <View className="flex-1 justify-center items-center bg-slate-900 px-6">
-      <Text className="text-white text-3xl font-bold mb-8">MedConsu</Text>
-      
-      <TextInput
-        placeholder="E-mail"
-        placeholderTextColor="#9ca3af"
-        className="justify-center bg-slate-800 text-white p-4 rounded-xl mb-4 border border-slate-700"
-      />
-      
-      <TextInput
-        placeholder="Senha"
-        secureTextEntry
-        placeholderTextColor="#9ca3af"
-        className="justify-center bg-slate-800 text-white p-4 rounded-xl mb-6 border border-slate-700"
-      />
+export type DocumentoMedico = {
+  id: string;
+  tipo: TipoDocumento;
+  titulo: string;
+  dataEmissao: string;
+  descricao: string;
+  medicoNome: string;
+  medicoEspecialidade: string;
+  crm: string;
+};
 
-      <TouchableOpacity 
-        className="w-full bg-blue-600 p-4 rounded-xl items-center mb-4"
-        onPress={() => navigation.navigate('Home')}
-      >
-        <Text className="text-white font-bold text-lg">Entrar</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity onPress={() => navigation.navigate('Cadastro')}>
-        <Text className="text-blue-400 text-sm">Não tem uma conta? Cadastre-se</Text>
-      </TouchableOpacity>
-    </View>
-  );
-}
+export type RootStackParamList = {
+  Login: undefined;
+  Cadastro: { tipo?: 'paciente' | 'medico' } | undefined;
+  Home: undefined;
+  EditarPerfil: { usuarioId?: string } | undefined;
+  PerfilMedico: { medico: Medico };
+  Documentos: undefined;
+};

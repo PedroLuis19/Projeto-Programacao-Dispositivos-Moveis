@@ -24,9 +24,9 @@ export type DocumentoMedico = {
 
 export type RootStackParamList = {
   Login: undefined;
-  Cadastro: undefined;
+  Cadastro: { tipo?: 'paciente' | 'medico' } | undefined;
   Home: undefined;
-  EditarPerfil: { usuarioId?: string };
+  EditarPerfil: { usuarioId?: string } | undefined;
   PerfilMedico: { medico: Medico };
   Documentos: undefined;
 };
