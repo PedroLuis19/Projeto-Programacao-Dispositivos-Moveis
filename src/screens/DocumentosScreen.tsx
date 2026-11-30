@@ -1,4 +1,4 @@
-import CameraDocumento from './CameraDocumento';
+
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -13,7 +13,6 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as ImagePicker from 'expo-image-picker';
 import { RootStackParamList, TipoDocumento } from '../types/navigation';
 import { API_URL } from '../services/api';
-
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Documentos'>;
 
@@ -54,7 +53,6 @@ export default function DocumentosScreen({ navigation }: Props) {
     carregarDocumentos();
   }, []);
 
-  // Abrir câmera do celular
   const abrirCamera = async () => {
     try {
       const permissao =
@@ -107,20 +105,21 @@ export default function DocumentosScreen({ navigation }: Props) {
   const getBadgeStyle = (tipo: string) => {
     switch (tipo) {
       case 'Receita':
-        return 'bg-emerald-950 text-emerald-400 border-emerald-800';
+        return 'bg-green-50 text-green-700 border-green-300';
       case 'Laudo':
-        return 'bg-blue-950 text-blue-400 border-blue-800';
+        return 'bg-red-50 text-[#FF2D40] border-red-300';
       default:
-        return 'bg-amber-950 text-amber-400 border-amber-800';
+        return 'bg-amber-50 text-amber-700 border-amber-300';
     }
   };
 
   return (
-    <View className="flex-1 bg-slate-900 px-4 pt-4">
+    <View className="flex-1 bg-white px-4 pt-4">
+
       {/* BOTÃO DA CÂMERA */}
       <TouchableOpacity
         onPress={abrirCamera}
-        className="bg-blue-600 p-4 rounded-xl mb-4 items-center"
+        className="bg-[#FF2D40] p-4 rounded-xl mb-4 items-center"
       >
         <Text className="text-white font-bold text-base">
           📷 Fotografar documento
@@ -129,8 +128,8 @@ export default function DocumentosScreen({ navigation }: Props) {
 
       {/* PRÉ-VISUALIZAÇÃO DA FOTO */}
       {fotoUri && (
-        <View className="bg-slate-800 p-3 rounded-xl mb-4 border border-slate-700">
-          <Text className="text-white font-bold mb-2">
+        <View className="bg-white p-3 rounded-xl mb-4 border border-gray-300">
+          <Text className="text-black font-bold mb-2">
             Foto capturada
           </Text>
 
@@ -143,7 +142,7 @@ export default function DocumentosScreen({ navigation }: Props) {
           <View className="flex-row mt-3 gap-2">
             <TouchableOpacity
               onPress={abrirCamera}
-              className="flex-1 bg-blue-600 p-3 rounded-lg items-center"
+              className="flex-1 bg-[#FF2D40] p-3 rounded-lg items-center"
             >
               <Text className="text-white font-semibold">
                 Tirar outra foto
@@ -152,7 +151,7 @@ export default function DocumentosScreen({ navigation }: Props) {
 
             <TouchableOpacity
               onPress={() => setFotoUri(null)}
-              className="flex-1 bg-slate-700 p-3 rounded-lg items-center"
+              className="flex-1 bg-gray-500 p-3 rounded-lg items-center"
             >
               <Text className="text-white font-semibold">
                 Remover foto
@@ -163,39 +162,44 @@ export default function DocumentosScreen({ navigation }: Props) {
       )}
 
       {/* FILTROS */}
-      <View className="flex-row mb-6 bg-slate-800 p-1.5 rounded-xl border border-slate-700 justify-between">
-        {(['Todos', 'Receita', 'Laudo', 'Recomendacao'] as const).map(
-          (tipo) => (
-            <TouchableOpacity
-              key={tipo}
-              onPress={() => setFiltroTipo(tipo)}
-              className={`px-3 py-2 rounded-lg ${
-                filtroTipo === tipo ? 'bg-blue-600' : 'bg-transparent'
+      <View className="flex-row mb-6 bg-white p-1.5 rounded-xl border border-gray-300 justify-between">
+        {(['Todos', 'Receita', 'Laudo', 'Recomendacao'] as const).map((tipo) => (
+          <TouchableOpacity
+            key={tipo}
+            onPress={() => setFiltroTipo(tipo)}
+            className={`px-3 py-2 rounded-lg ${
+              filtroTipo === tipo ? 'bg-[#FF2D40]' : 'bg-transparent'
+            }`}
+          >
+            <Text
+              className={`text-xs font-semibold ${
+                filtroTipo === tipo ? 'text-white' : 'text-gray-600'
               }`}
             >
-              <Text
-                className={`text-xs font-semibold ${
-                  filtroTipo === tipo ? 'text-white' : 'text-slate-400'
-                }`}
-              >
-                {tipo === 'Recomendacao'
-                  ? 'Recomendações'
-                  : tipo === 'Receita'
-                    ? 'Receitas'
-                    : tipo}
-              </Text>
-            </TouchableOpacity>
-          )
-        )}
+              {tipo === 'Recomendacao'
+                ? 'Recomendações'
+                : tipo === 'Receita'
+                  ? 'Receitas'
+                  : tipo}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
       {/* DOCUMENTOS */}
       {carregando ? (
-        <ActivityIndicator size="large" color="#3b82f6" className="mt-8" />
+        <ActivityIndicator
+          size="large"
+          color="#FF2D40"
+          className="mt-8"
+        />
       ) : (
-        <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <ScrollView
+          className="flex-1"
+          showsVerticalScrollIndicator={false}
+        >
           {Object.keys(documentosPorMedico).length === 0 ? (
-            <Text className="text-slate-500 text-center mt-8">
+            <Text className="text-gray-500 text-center mt-8">
               Nenhum documento cadastrado no banco.
             </Text>
           ) : (
@@ -203,20 +207,20 @@ export default function DocumentosScreen({ navigation }: Props) {
               ([medicoNome, grupo]: [string, GrupoMedico]) => (
                 <View
                   key={medicoNome}
-                  className="mb-6 bg-slate-800/80 p-4 rounded-2xl border border-slate-700"
+                  className="mb-6 bg-white p-4 rounded-2xl shadow-md"
                 >
-                  <View className="flex-row items-center border-b border-slate-700/60 pb-3 mb-3">
-                    <View className="w-10 h-10 bg-blue-600/30 rounded-full items-center justify-center mr-3">
-                      <Text className="text-blue-400 font-bold">
+                  <View className="flex-row items-center border-b border-gray-200 pb-3 mb-3">
+                    <View className="w-10 h-10 bg-red-100 rounded-full items-center justify-center mr-3">
+                      <Text className="text-[#FF2D40] font-bold">
                         {medicoNome.charAt(0)}
                       </Text>
                     </View>
 
                     <View>
-                      <Text className="text-white font-bold text-base">
+                      <Text className="text-black font-bold text-base">
                         {medicoNome}
                       </Text>
-                      <Text className="text-slate-400 text-xs">
+                      <Text className="text-gray-600 text-xs italic">
                         {grupo.especialidade} • {grupo.crm}
                       </Text>
                     </View>
@@ -225,21 +229,23 @@ export default function DocumentosScreen({ navigation }: Props) {
                   {grupo.documentos.map((doc: DocumentoBackend) => (
                     <View
                       key={doc.id}
-                      className="bg-slate-900 p-4 rounded-xl mb-2.5 border border-slate-700/80"
+                      className="bg-white p-4 rounded-xl mb-2.5 border border-gray-300"
                     >
                       <View className="flex-row justify-between items-start mb-2">
-                        <Text className="text-white font-semibold text-base flex-1 mr-2">
+                        <Text className="text-black font-semibold text-base flex-1 mr-2">
                           {doc.tipo}: Registro #{doc.id}
                         </Text>
 
                         <View
                           className={`px-2 py-0.5 rounded-md border ${getBadgeStyle(doc.tipo)}`}
                         >
-                          <Text className="text-xs font-bold">{doc.tipo}</Text>
+                          <Text className="text-xs font-bold">
+                            {doc.tipo}
+                          </Text>
                         </View>
                       </View>
 
-                      <Text className="text-slate-300 text-xs mb-2 leading-relaxed">
+                      <Text className="text-gray-700 text-xs mb-2 leading-relaxed">
                         {doc.conteudo_txt}
                       </Text>
                     </View>

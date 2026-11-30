@@ -9,10 +9,18 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
 import { API_URL } from '../services/api';
 import * as Notifications from 'expo-notifications';
+import {
+  BellIcon,
+  DocumentIcon,
+  PersonIcon,
+  SearchIcon,
+  COR_PRIMARIA,
+} from '../components/Icons';
 
 // Configuração de exibição das notificações
 Notifications.setNotificationHandler({
@@ -34,7 +42,6 @@ export default function HomeScreen({ navigation }: Props) {
   // Testar notificação local
   const testarNotificacao = async () => {
     try {
-      // Verificar permissões
       const { status: statusAtual } =
         await Notifications.getPermissionsAsync();
 
@@ -55,7 +62,6 @@ export default function HomeScreen({ navigation }: Props) {
         return;
       }
 
-      // Agendar notificação para 2 segundos
       await Notifications.scheduleNotificationAsync({
         content: {
           title: 'MedConsu 🩺',
@@ -116,114 +122,132 @@ export default function HomeScreen({ navigation }: Props) {
     carregarMedicos(texto);
   };
 
+  const totalNotificacoes = 0;
+
   return (
-    <View className="flex-1 bg-slate-900 px-4 pt-4">
-      {/* Cabeçalho */}
-      <View className="flex-row justify-between items-center mb-4 pt-2">
-        <View>
-          <Text className="text-slate-400 text-sm">
-            Bem-vindo(a),
+    <SafeAreaView className="flex-1 bg-white">
+      <View className="flex-1 px-4 pt-3">
+        {/* Cabeçalho */}
+        <View className="flex-row justify-between items-center mb-5">
+          <TouchableOpacity
+            className="flex-row items-center"
+            onPress={() =>
+              navigation.navigate('EditarPerfil', {
+                usuarioId: '123',
+              })
+            }
+          >
+            <PersonIcon size={34} />
+            <Text className="text-black text-base ml-3">
+              Olá, Paciente
+            </Text>
+          </TouchableOpacity>
+
+          <View className="flex-row items-center">
+            <Text className="text-black text-sm mr-2">
+              {totalNotificacoes}
+            </Text>
+            <BellIcon size={28} />
+          </View>
+        </View>
+
+        {/* Campo de busca */}
+        <View className="flex-row items-center bg-white rounded-xl border border-gray-400 px-4 mb-1">
+          <SearchIcon size={22} color="#6b7280" />
+          <TextInput
+            value={busca}
+            onChangeText={handleBusca}
+            placeholder="Buscar médico por nome, especialidade..."
+            placeholderTextColor="#9ca3af"
+            className="flex-1 text-black py-4 ml-3"
+          />
+        </View>
+
+        <Text className="text-gray-500 text-xs italic mb-3">
+          Médicos
+        </Text>
+
+        {/* Teste de notificações */}
+        <TouchableOpacity
+          className="bg-emerald-600 p-3 rounded-xl mb-3 items-center"
+          onPress={testarNotificacao}
+        >
+          <Text className="text-white font-bold">
+            🔔 Testar notificação
           </Text>
-          <Text className="text-white text-2xl font-bold">
-            Paciente
-          </Text>
+        </TouchableOpacity>
+
+        {/* Lista de médicos */}
+        {carregando ? (
+          <ActivityIndicator
+            size="large"
+            color={COR_PRIMARIA}
+            className="mt-8"
+          />
+        ) : (
+          <FlatList
+            data={medicos}
+            keyExtractor={(item) => String(item.id)}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 110 }}
+            ListEmptyComponent={
+              <Text className="text-gray-500 text-center mt-8">
+                Nenhum médico encontrado.
+              </Text>
+            }
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                className="bg-white p-4 rounded-2xl mb-4 shadow-md flex-row items-center"
+                style={{ elevation: 4 }}
+                onPress={() =>
+                  navigation.navigate('PerfilMedico', {
+                    medico: item,
+                  })
+                }
+              >
+                <View className="mr-4">
+                  <PersonIcon size={52} />
+                </View>
+
+                <View className="flex-1">
+                  <Text className="text-black text-base underline">
+                    {item.nome}
+                  </Text>
+
+                  <Text className="text-black font-bold text-base mt-1">
+                    {item.especialidade}
+                  </Text>
+
+                  <Text className="text-black text-sm italic mt-1">
+                    {item.instituicao}
+                  </Text>
+
+                  <Text className="text-black text-[10px] italic mt-2">
+                    CRM: {item.crm}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
+          />
+        )}
+      </View>
+
+      {/* Navegação inferior */}
+      <View
+        className="absolute bottom-6 self-center flex-row bg-white rounded-2xl px-5 py-3 shadow-lg"
+        style={{ elevation: 8 }}
+      >
+        <View className="w-16 h-12 rounded-xl bg-[#FF2D40] items-center justify-center mr-4">
+          <SearchIcon size={26} color="#ffffff" />
         </View>
 
         <TouchableOpacity
-          className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700"
-          onPress={() =>
-            navigation.navigate('EditarPerfil', {
-              usuarioId: '123',
-            })
-          }
+          className="w-16 h-12 rounded-xl border border-black items-center justify-center"
+          onPress={() => navigation.navigate('Documentos')}
         >
-          <Text className="text-blue-400 font-semibold">
-            Meu Perfil
-          </Text>
+          <DocumentIcon size={26} />
         </TouchableOpacity>
       </View>
-
-      {/* Documentos */}
-      <TouchableOpacity
-        className="bg-blue-600/20 border border-blue-500/40 p-4 rounded-2xl mb-4 flex-row justify-between items-center"
-        onPress={() => navigation.navigate('Documentos')}
-      >
-        <View>
-          <Text className="text-blue-400 font-bold text-base">
-            Meus Documentos & Receitas
-          </Text>
-          <Text className="text-slate-300 text-xs mt-0.5">
-            Acesse receitas e laudos médicos
-          </Text>
-        </View>
-
-        <Text className="text-blue-400 font-bold text-xl">
-          ›
-        </Text>
-      </TouchableOpacity>
-
-      {/* Teste de notificações */}
-      <TouchableOpacity
-        className="bg-emerald-600 p-4 rounded-2xl mb-4 items-center"
-        onPress={testarNotificacao}
-      >
-        <Text className="text-white font-bold text-base">
-          🔔 Testar notificação
-        </Text>
-      </TouchableOpacity>
-
-      {/* Campo de busca */}
-      <TextInput
-        value={busca}
-        onChangeText={handleBusca}
-        placeholder="Buscar médico por nome, especialidade..."
-        placeholderTextColor="#9ca3af"
-        className="bg-slate-800 text-white px-4 py-3 rounded-xl mb-4 border border-slate-700"
-      />
-
-      {/* Lista de médicos */}
-      {carregando ? (
-        <ActivityIndicator
-          size="large"
-          color="#3b82f6"
-          className="mt-8"
-        />
-      ) : (
-        <FlatList
-          data={medicos}
-          keyExtractor={(item) => String(item.id)}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={
-            <Text className="text-slate-500 text-center mt-8">
-              Nenhum médico encontrado.
-            </Text>
-          }
-          renderItem={({ item }) => (
-            <TouchableOpacity
-              className="bg-slate-800 p-4 rounded-2xl mb-3 border border-slate-700"
-              onPress={() =>
-                navigation.navigate('PerfilMedico', {
-                  medico: item,
-                })
-              }
-            >
-              <View className="flex-row justify-between items-start mb-1">
-                <Text className="text-white font-bold text-base">
-                  {item.nome}
-                </Text>
-
-                <Text className="text-blue-400 text-xs font-semibold bg-blue-950 px-2 py-0.5 rounded border border-blue-800">
-                  {item.especialidade}
-                </Text>
-              </View>
-
-              <Text className="text-slate-400 text-xs">
-                CRM: {item.crm} • {item.instituicao}
-              </Text>
-            </TouchableOpacity>
-          )}
-        />
-      )}
-    </View>
+    </SafeAreaView>
   );
 }

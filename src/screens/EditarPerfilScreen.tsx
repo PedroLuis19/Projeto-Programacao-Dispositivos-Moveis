@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -26,7 +25,7 @@ export default function EditarPerfilScreen({ navigation }: Props) {
     if (!permissao.granted) {
       Alert.alert(
         'Permissão necessária',
-        'Precisamos acessar sua galeria para escolher uma foto.'
+        'Precisamos acessar sua galeria para escolher uma foto.',
       );
       return;
     }
@@ -45,13 +44,12 @@ export default function EditarPerfilScreen({ navigation }: Props) {
 
   // Tirar foto com a câmera
   const abrirCamera = async () => {
-    const permissao =
-      await ImagePicker.requestCameraPermissionsAsync();
+    const permissao = await ImagePicker.requestCameraPermissionsAsync();
 
     if (!permissao.granted) {
       Alert.alert(
         'Permissão necessária',
-        'Precisamos acessar sua câmera para tirar uma foto.'
+        'Precisamos acessar sua câmera para tirar uma foto.',
       );
       return;
     }
@@ -68,9 +66,8 @@ export default function EditarPerfilScreen({ navigation }: Props) {
   };
 
   return (
-    <View className="flex-1 justify-center items-center bg-slate-900 px-6">
-
-      <Text className="text-white text-2xl font-bold mb-6">
+    <View className="flex-1 justify-center items-center bg-white px-6">
+      <Text className="text-black text-2xl font-bold mb-6">
         Editar Perfil
       </Text>
 
@@ -81,14 +78,14 @@ export default function EditarPerfilScreen({ navigation }: Props) {
           className="w-32 h-32 rounded-full mb-4"
         />
       ) : (
-        <View className="w-32 h-32 bg-slate-700 rounded-full items-center justify-center mb-4">
-          <Text className="text-white text-4xl">👤</Text>
+        <View className="w-32 h-32 bg-gray-100 border border-gray-300 rounded-full items-center justify-center mb-4">
+          <Text className="text-gray-500 text-4xl">👤</Text>
         </View>
       )}
 
-      {/* Botões de câmera e galeria */}
+      {/* Botão para abrir a câmera */}
       <TouchableOpacity
-        className="w-full bg-blue-600 p-4 rounded-xl items-center mb-3"
+        className="w-full bg-[#FF2D40] p-4 rounded-xl items-center mb-3"
         onPress={abrirCamera}
       >
         <Text className="text-white font-bold">
@@ -96,30 +93,31 @@ export default function EditarPerfilScreen({ navigation }: Props) {
         </Text>
       </TouchableOpacity>
 
+      {/* Botão para abrir a galeria */}
       <TouchableOpacity
-        className="w-full bg-slate-700 p-4 rounded-xl items-center mb-6"
+        className="w-full bg-white border border-gray-400 p-4 rounded-xl items-center mb-6"
         onPress={abrirGaleria}
       >
-        <Text className="text-white font-bold">
+        <Text className="text-[#FF2D40] font-bold">
           🖼️ Escolher da galeria
         </Text>
       </TouchableOpacity>
 
       <TextInput
         defaultValue="Nome Usuário"
-        placeholderTextColor="#9ca3af"
-        className="w-full bg-slate-800 text-white p-4 rounded-xl mb-4 border border-slate-700"
+        placeholderTextColor="#6b7280"
+        className="bg-white text-black p-4 rounded-xl mb-4 border border-gray-400 w-full"
       />
 
+      {/* Salvar alterações */}
       <TouchableOpacity
-        className="w-full bg-blue-600 p-4 rounded-xl items-center mb-4"
+        className="w-full bg-[#FF2D40] p-4 rounded-xl items-center mb-4"
         onPress={() => navigation.goBack()}
       >
         <Text className="text-white font-bold text-lg">
           Salvar Alterações
         </Text>
       </TouchableOpacity>
-
     </View>
   );
 }
