@@ -10,14 +10,16 @@
       "tsconfigPaths": true
     },
     "plugins": [
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/splash.png",
-          "backgroundColor": "#ffffff"
-        }
-      ]
-    ],
+  [
+    "expo-splash-screen",
+    {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#ffffff"
+    }
+  ],
+  "expo-status-bar",
+  "expo-notifications"
+],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",

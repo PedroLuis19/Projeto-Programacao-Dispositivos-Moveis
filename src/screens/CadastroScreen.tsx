@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/navigation';
@@ -7,7 +14,8 @@ import api from '../services/api';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Cadastro'>;
 
-const inputClass = 'bg-white text-black px-5 py-5 rounded-xl mb-4 border border-gray-400 w-full text-base';
+const inputClass =
+  'bg-white text-black px-5 py-5 rounded-xl mb-4 border border-gray-400 w-full text-base';
 
 export default function CadastroScreen({ navigation, route }: Props) {
   const tipo = route.params?.tipo ?? 'paciente';
@@ -23,7 +31,10 @@ export default function CadastroScreen({ navigation, route }: Props) {
 
   const handleCadastrar = async () => {
     if (ehMedico) {
-      Alert.alert('Em breve', 'O cadastro de médicos ainda não está conectado ao servidor.');
+      Alert.alert(
+        'Em breve',
+        'O cadastro de médicos ainda não está conectado ao servidor.',
+      );
       return;
     }
 
@@ -45,7 +56,10 @@ export default function CadastroScreen({ navigation, route }: Props) {
       navigation.navigate('Login');
     } catch (error) {
       console.error(error);
-      Alert.alert('Erro', 'Não foi possível realizar o cadastro. Verifique os dados ou a conexão.');
+      Alert.alert(
+        'Erro',
+        'Não foi possível realizar o cadastro. Verifique os dados ou a conexão.',
+      );
     } finally {
       setLoading(false);
     }
@@ -54,13 +68,20 @@ export default function CadastroScreen({ navigation, route }: Props) {
   return (
     <SafeAreaView className="flex-1 bg-white">
       <View className="px-5 pt-3">
-        <TouchableOpacity onPress={() => navigation.goBack()} className="flex-row items-center">
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          className="flex-row items-center"
+        >
           <Text className="text-[#FF2D40] text-lg">◄ Voltar</Text>
         </TouchableOpacity>
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 40, paddingTop: 24, paddingBottom: 32 }}
+        contentContainerStyle={{
+          paddingHorizontal: 40,
+          paddingTop: 24,
+          paddingBottom: 32,
+        }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -126,7 +147,9 @@ export default function CadastroScreen({ navigation, route }: Props) {
 
         <View className="items-center mt-6">
           <TouchableOpacity
-            className={`bg-[#FF2D40] py-4 px-10 rounded-xl items-center ${loading ? 'opacity-50' : ''}`}
+            className={`bg-[#FF2D40] py-4 px-10 rounded-xl items-center ${
+              loading ? 'opacity-50' : ''
+            }`}
             style={{ minWidth: 160 }}
             onPress={handleCadastrar}
             disabled={loading}
