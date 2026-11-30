@@ -16,7 +16,7 @@ export default function HomeScreen({ navigation }: Props) {
   const carregarMedicos = async (termo = '') => {
     try {
       setCarregando(true);
-      const url = termo 
+      const url = termo
         ? `${API_URL}/medicos?busca=${encodeURIComponent(termo)}`
         : `${API_URL}/medicos`;
 
